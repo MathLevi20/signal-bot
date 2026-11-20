@@ -1,0 +1,35 @@
+# ===== PERFIL DAY TRADE (futuros USDT-M, long e short) =====
+# Candles de 15min, trade fecha em no maximo 8h. Taxas de FUTUROS (mais baratas);
+# com taxa de spot (0.10%/lado) day trade nao fecha a conta.
+symbols: [BTCUSDT, ETHUSDT, SOLUSDT, BNBUSDT, XRPUSDT, DOGEUSDT, ADAUSDT, AVAXUSDT, LINKUSDT, LTCUSDT]
+interval: 15m
+history_days: 730       # ~2 anos de 15m (~70k candles por moeda)
+
+labeling:
+  horizon: 32           # max 32 candles = 8h (fecha no mesmo dia)
+  barrier_atr: 3.0      # alvo/stop mais largos que o custo (15m tem muito ruido)
+
+costs:
+  fee_bps: 5            # futuros taker 0.05% por lado (maker 0.02%)
+  slippage_bps: 1
+
+model:
+  engine: auto          # auto (lightgbm>sklearn) | lightgbm | sklearn | xgboost
+  device: auto          # xgboost: auto | cpu | cuda (GPU)
+  allow_short: true     # futuros permitem vender
+  margin: 0.10
+  threshold_grid: [0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70]
+  min_trades: 50
+
+validation:
+  n_folds: 6
+  initial_train_frac: 0.4
+  inner_val_frac: 0.25
+  n_configs_tested: 1
+  min_dsr: 0.0
+
+live:
+  retrain_hours: 24
+  max_model_age_hours: 48
+  state_file: data/live_state_daytrade.json
+  journal_file: data/journal_daytrade.csv

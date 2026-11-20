@@ -1,0 +1,34 @@
+# ===== PERFIL "BOM" (swing, spot, so compras) =====
+# Candles de 4h, trades de ate 2 dias. Feito para seguir no SPOT, sem alavancagem.
+symbols: [BTCUSDT, ETHUSDT, SOLUSDT, BNBUSDT, XRPUSDT, DOGEUSDT, ADAUSDT, AVAXUSDT, LINKUSDT, LTCUSDT]
+interval: 4h
+history_days: 2190      # ~6 anos
+
+labeling:               # triple-barrier (Lopez de Prado)
+  horizon: 12           # max 12 candles (2 dias)
+  barrier_atr: 2.0      # alvo e stop = 2x ATR(14)
+
+costs:
+  fee_bps: 10           # spot 0.10% por lado (0.075% pagando taxa em BNB)
+  slippage_bps: 2
+
+model:
+  engine: auto          # auto (lightgbm>sklearn) | lightgbm | sklearn | xgboost
+  device: auto          # xgboost: auto | cpu | cuda (GPU)
+  allow_short: false    # spot: so sinais de COMPRA
+  margin: 0.10
+  threshold_grid: [0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70]
+  min_trades: 30
+
+validation:
+  n_folds: 6
+  initial_train_frac: 0.4
+  inner_val_frac: 0.25
+  n_configs_tested: 6   # quantas configuracoes ja foram testadas (entra no Deflated Sharpe)
+  min_dsr: 0.0          # suba (ex. 0.5) para exigir mais confianca estatistica
+
+live:
+  retrain_hours: 24
+  max_model_age_hours: 72
+  state_file: data/live_state_swing.json
+  journal_file: data/journal_swing.csv
