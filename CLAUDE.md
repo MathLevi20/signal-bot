@@ -41,9 +41,15 @@
 entre moedas). DSR ≈ 0,05 → **sem edge estatisticamente comprovado**.
 
 ### Day trade 15m, futuros (~1,2 ano OOS)
-- 8 de 10 moedas já avaliadas: **todas reprovadas** (retorno OOS negativo após custos).
-  AVAX, LINK e LTC estavam pendentes no fim da sessão — rode o backtest de novo para ver.
-- Conclusão provisória: as taxas e o ruído de 15min comem a vantagem.
+- **10 de 10 moedas reprovadas.** Todas com retorno OOS negativo após custos:
+  BTC −40%, ETH −14%, SOL −19%, XRP −38%, DOGE −36%, ADA −47%, AVAX −35%, LTC −13%;
+  BNB e LINK nem geraram trades na validação. Win rate 44–52%, profit factor 0,63–0,92,
+  DSR ≈ 0, no máximo 1/6 folds positivos.
+- O modelo tem ganho de log-loss > 0 (prevê **volatilidade**: quando o preço vai andar), mas não
+  prevê **direção** bem o suficiente para pagar ~0,12% de custo por trade em barreiras de 3×ATR(15m).
+- Conclusão: **não usar o day trade com dinheiro** nesta versão. Caminhos para tentar: taxas
+  maker (ordens limite, 0,02%), dados de order book/fluxo, barreiras assimétricas, ou filtrar
+  só regimes de alta volatilidade.
 
 ### Experimentos anteriores (contexto)
 - 1h, 3 moedas, modelo pequeno: todos reprovados (BTC −18%, ETH +3%, SOL −9%).
